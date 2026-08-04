@@ -3,6 +3,7 @@
     // Module system (most important for Node)
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    
 
     // JavaScript version
     "target": "ES2022",
@@ -23,8 +24,8 @@
 
     // Modern TypeScript best practices
     "verbatimModuleSyntax": true,
-    "isolatedModules": true,
     "esModuleInterop": true,
+    "types": ["node"],
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
@@ -33,6 +34,12 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist", "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
 }

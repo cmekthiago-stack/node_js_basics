@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx watch src/index.ts"
+    "build": "tsc",
+    "01": "tsx src/01-process-object.ts",
+    "02": "tsx src/02-cypto-module.ts"
   },
   "keywords": [],
   "author": "",
