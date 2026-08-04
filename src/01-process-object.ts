@@ -2,6 +2,7 @@ import * as process from 'node:process'
 // dotenv
 
 const nodeEnv = process.env.NODE_ENV ?? "development"
+console.log({ nodeEnv })
 
 // process.env values are alwasys string or undefined
 

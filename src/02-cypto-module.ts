@@ -15,3 +15,10 @@ import * as crypto from "node:crypto";
 
 const requestId = crypto.randomUUID()
 console.log(requestId)
+
+// crypto.randomBytes
+
+// password reset token
+// email verification
+// session secret, api keys
+ 
