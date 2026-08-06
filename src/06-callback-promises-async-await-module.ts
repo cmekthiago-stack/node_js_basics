@@ -19,6 +19,15 @@ const users: user[] = [
   },
 ];
 
+async function findUserWithAsyncAwait(userId: number): Promise<void>  {
+  try {
+    const user = await findUserWithPromise(userId);
+    console.log('async/await', user.name);  
+  } catch (error) {
+    const message  = error instanceof Error ? error.message : 'Unknown error';
+    console.log('async/await', message);
+  }
+}
 
 
 // callback is a function - this function u are passing to a different function
@@ -61,10 +70,12 @@ function findUserWithPromise(userId: number): Promise<user> {
   })
 }
 
-findUserWithPromise(2)
-  .then((user) => {
-    console.log("Promise result:", user?.id, user?.name, user?.role);
-  })
-  .catch((error: Error) => {
-    console.error("Promise error:", error.message);
-  });
+// findUserWithPromise(2)
+//   .then((user) => {
+//     console.log("Promise result:", user?.id, user?.name, user?.role);
+//   })
+//   .catch((error: Error) => {
+//     console.error("Promise error:", error.message);
+//   });
+
+findUserWithAsyncAwait(7);
