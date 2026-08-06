@@ -1,6 +1,6 @@
 import path from "node:path";
 import fs from "node:fs";
-
+import fsPromises from "node:fs/promises";
 
 const DEMO_FOLDER_PATH = path.join(process.cwd(), 'file-system', 'fs-demo');
 const SYNC_FILE_PATH = path.join(DEMO_FOLDER_PATH, 'sync-note.txt');
@@ -97,6 +97,23 @@ function runCallbackDemo(): Promise<FileResult> {
     });
   },
 )}
+
+// promise apis: fsPromises.readFile
+
+async function runPromiseDemo(): Promise<FileResult> {
+  await fsPromises.writeFile(PROMISE_FILE_PATH, "Created using promise fs", "utf-8");
+  await fsPromises.appendFile(PROMISE_FILE_PATH, " Appended using promise fs", "utf-8");
+  const content = await fsPromises.readFile(PROMISE_FILE_PATH, "utf-8");
+  const stats = await fsPromises.stat(PROMISE_FILE_PATH);
+
+  return {
+    style: "promise",
+    content,
+    fileName: path.basename(PROMISE_FILE_PATH),
+    sizeInBytes: stats.size
+  };
+}
+
 async function  main(): Promise<void> {
   try{
 
@@ -104,7 +121,8 @@ async function  main(): Promise<void> {
 
     const syncResult = runSyncDemo();
     const callbackResult = await runCallbackDemo();
-    console.log([syncResult, callbackResult]);
+    const promiseResult = await runPromiseDemo();
+    console.log([syncResult, callbackResult, promiseResult]);
 
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown error";
