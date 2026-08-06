@@ -4,6 +4,9 @@ import fs from "node:fs";
 
 const DEMO_FOLDER_PATH = path.join(process.cwd(), 'file-system', 'fs-demo');
 const SYNC_FILE_PATH = path.join(DEMO_FOLDER_PATH, 'sync-note.txt');
+const CALLBACK_FILE_PATH = path.join(DEMO_FOLDER_PATH, 'callback-note.txt');
+const PROMISE_FILE_PATH = path.join(DEMO_FOLDER_PATH, 'promise-note.txt');
+
 
 type FileResult = {
   style: string;
@@ -48,13 +51,60 @@ function runSyncDemo(): FileResult {
   };
 } 
 
+// callback(error, result) => {}
+
+function runCallbackDemo(): Promise<FileResult> {
+    return new Promise((resolve, reject) => {
+      fs.writeFile(
+        CALLBACK_FILE_PATH, 
+        "Created using callback fs",
+        "utf-8", (writeError) => {
+        if (writeError) {
+          reject(writeError);
+          return;
+        }
+
+        fs.appendFile(
+          CALLBACK_FILE_PATH,
+          " Appended using callback fs",
+          "utf-8", (appendError) => {
+          if (appendError) {
+            reject(appendError);
+            return;
+          }
+
+          fs.readFile(CALLBACK_FILE_PATH, "utf-8", (readError, content) => {
+            if (readError) {
+              reject(readError);
+              return;
+            }
+
+            fs.stat(CALLBACK_FILE_PATH, (statError, stats) => {
+              if (statError) {
+                reject(statError);
+                return;
+              }
+
+            resolve({
+              style: "callback",
+              content,
+              fileName: path.basename(CALLBACK_FILE_PATH),
+              sizeInBytes: stats.size
+            });
+          });
+        });
+      });
+    });
+  },
+)}
 async function  main(): Promise<void> {
   try{
 
     ensureDemoFolderExists();
 
     const syncResult = runSyncDemo();
-    console.log([syncResult]);
+    const callbackResult = await runCallbackDemo();
+    console.log([syncResult, callbackResult]);
 
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown error";
