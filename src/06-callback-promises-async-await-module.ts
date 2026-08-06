@@ -61,7 +61,7 @@ function findUserWithPromise(userId: number): Promise<user> {
   })
 }
 
-findUserWithPromise(10)
+findUserWithPromise(2)
   .then((user) => {
     console.log("Promise result:", user?.id, user?.name, user?.role);
   })
