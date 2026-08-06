@@ -6,7 +6,11 @@
   "scripts": {
     "build": "tsc -p src/tsconfig.json",
     "01": "tsx src/01-process-object.ts",
-    "02": "tsx src/02-cypto-module.ts"
+    "02": "tsx src/02-cypto-module.ts",
+    "03": "tsx src/03-os-mdules.ts",
+    "04": "tsx src/04-path-module.ts",
+    "05": "tsx src/05-timers-module.ts",
+    "06": "tsx src/06-callback-promises-async-await-module.ts"
   },
   "keywords": [],
   "author": "",
