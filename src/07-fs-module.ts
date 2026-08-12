@@ -101,9 +101,20 @@ function runCallbackDemo(): Promise<FileResult> {
 // promise apis: fsPromises.readFile
 
 async function runPromiseDemo(): Promise<FileResult> {
-  await fsPromises.writeFile(PROMISE_FILE_PATH, "Created using promise fs", "utf-8");
-  await fsPromises.appendFile(PROMISE_FILE_PATH, " Appended using promise fs", "utf-8");
-  const content = await fsPromises.readFile(PROMISE_FILE_PATH, "utf-8");
+  await fsPromises.writeFile(
+    PROMISE_FILE_PATH,
+    "Created using promise fs",
+    "utf-8"
+  );
+  await fsPromises.appendFile(
+    PROMISE_FILE_PATH,
+    " Appended using promise fs",
+    "utf-8"
+  );
+  const content = await fsPromises.readFile(
+    PROMISE_FILE_PATH,
+    "utf-8"
+  );
   const stats = await fsPromises.stat(PROMISE_FILE_PATH);
 
   return {
