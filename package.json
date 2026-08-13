@@ -14,7 +14,8 @@
     "07": "tsx src/07-fs-module.ts",
     "08": "tsx src/08-buffers.ts",
     "09": "tsx src/09-url-module.ts",
-    "10": "tsx src/10-event-emitters.ts"
+    "10": "tsx src/10-event-emitters.ts",
+    "11": "tsx src/11-streams.ts"
   },
   "keywords": [],
   "author": "",
